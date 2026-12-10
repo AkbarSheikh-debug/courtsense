@@ -6,6 +6,8 @@ rallies, padel point rules & score → shot types → analytics → web app (vid
 cards, heatmaps, Shot DNA, match flow, head-to-head, **interactive 3D replay**, clip search & reels,
 one-click corrections) and an annotated MP4.
 
+<p align="center"><img src="docs/demo.gif" alt="CourtSense: the 12-stage pipeline, the interactive 3D rally replay and a Showtime point card" width="720"></p>
+
 Design and accuracy targets: [PLAN.md](PLAN.md). Label spec for own data: [docs/LABEL_SPEC.md](docs/LABEL_SPEC.md).
 
 ## Quick start with Docker (recommended)
