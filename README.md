@@ -6,7 +6,9 @@ rallies, padel point rules & score → shot types → analytics → web app (vid
 cards, heatmaps, Shot DNA, match flow, head-to-head, **interactive 3D replay**, clip search & reels,
 one-click corrections) and an annotated MP4.
 
-<p align="center"><img src="docs/demo.gif" alt="CourtSense: the 12-stage pipeline, the interactive 3D rally replay and a Showtime point card" width="720"></p>
+<p align="center"><img src="docs/demo.gif" alt="CourtSense features: live player silhouettes, floor rings and 3D ball arcs over the match video with a live dashboard, an orbitable 3D rally replay, and Showtime mode with player intro, slow-motion shot calls, score bug and point card" width="720"><br>
+<sub>Live overlays and 3D ball flight · live dashboard · 3D replay · Showtime presentation mode.
+Demo footage: PadelTracker100 (CC BY 4.0).</sub></p>
 
 Design and accuracy targets: [PLAN.md](PLAN.md). Label spec for own data: [docs/LABEL_SPEC.md](docs/LABEL_SPEC.md).
 
