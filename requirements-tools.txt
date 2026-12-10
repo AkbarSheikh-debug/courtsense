@@ -1,0 +1,2 @@
+# optional: Roboflow dataset / model download tools (tools/rf_*.py), needs ROBOFLOW_API_KEY in .env
+roboflow==1.7.5

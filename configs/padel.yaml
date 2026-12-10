@@ -1,0 +1,40 @@
+# Padel court + rules config (FIP dimensions; verify against your venue before trusting cm-level results)
+# World frame: origin = centre of the net on the floor; x along the net (width), y toward far end (length), z up. Metres.
+court:
+  width: 10.0
+  length: 20.0
+  half_length: 10.0
+  service_line_from_net: 6.95
+  centre_service_line: true          # splits service boxes, runs net -> service line
+  net:
+    height_centre: 0.88
+    height_posts: 0.92
+  back_wall:
+    glass_height: 3.0
+    total_height: 4.0                # glass 3 m + mesh 1 m
+  side_wall:
+    glass_length_from_back: 4.0      # fully glazed section next to each back wall
+    glass_height: 3.0
+    step_from_back: 2.0              # 3 m high glass for the first 2 m, then 2 m high glass to 4 m
+    step_height: 2.0                 # glass steps down to 2 m (verify per venue)
+    mesh_top: 3.0
+  side_doors_per_side: 2             # players/ball may leave the court through these
+ball:
+  diameter_m: 0.0656                 # 6.35-6.77 cm
+  mass_kg: 0.057
+  restitution_floor: 0.75            # initial guess; fitted per match
+  drag_cd: 0.55                      # initial guess; fitted per rally
+physics:
+  g: 9.81
+teams:
+  near: [A1, A2]
+  far: [B1, B2]
+shot_taxonomy:
+  types: [serve, return, forehand, backhand, forehand_volley, backhand_volley, bandeja, vibora,
+          smash, smash_por3, smash_por4, lob, chiquita, drop_shot]
+  modifiers: [off_back_glass, off_side_glass, contrapared, from_outside]
+events: [hit, floor_bounce, back_glass, side_glass, mesh, net, left_court]
+scoring:
+  format: golden_point               # or advantage
+  sets_to_win: 2
+  final_set: tiebreak

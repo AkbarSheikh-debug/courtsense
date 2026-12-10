@@ -1,0 +1,23 @@
+# PyTorch is installed separately (CUDA 12.8 wheels):
+#   pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
+# (CPU only: --index-url https://download.pytorch.org/whl/cpu)
+numpy==2.2.6
+scipy==1.18.1
+pandas==3.1.2
+pyarrow==26.0.1
+opencv-python-headless==5.1.0.95
+av==19.0.2
+pillow==13.0.0
+PyYAML==6.0.4
+python-dotenv==1.2.4
+requests==2.34.2
+tqdm==4.70.1
+ultralytics==8.4.231
+lap==0.5.14
+onnxruntime-gpu==1.23.2     # keep 1.23.x: CUDA 12, matches torch cu128 (works on CPU too)
+fastapi==0.166.0
+uvicorn==0.56.0
+python-multipart==0.0.34
+grpcio==1.86.0
+protobuf==7.36.2
+pytest==9.2.0

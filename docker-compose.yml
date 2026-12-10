@@ -1,0 +1,18 @@
+# docker compose up   ->  http://localhost:8000
+services:
+  courtsense:
+    image: akbardebug/courtsense:latest
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./artifacts:/app/artifacts     # analysed matches
+      - ./data:/app/data               # uploaded / local videos
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped

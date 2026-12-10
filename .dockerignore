@@ -1,0 +1,21 @@
+# build context = code + configs + weights only
+**
+!configs/**
+!courtsense/**
+!web/**
+!services/**
+!training/**
+!eval/**
+!tools/**
+!tests/**
+!docs/**
+!models/*.pt
+!requirements.txt
+!README.md
+!LICENSE
+!THIRD_PARTY_NOTICES.md
+**/__pycache__
+**/*.pyc
+!docker/**
+!requirements-tools.txt
+!models/README.md

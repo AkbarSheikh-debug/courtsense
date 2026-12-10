@@ -1,0 +1,78 @@
+syntax = "proto3";
+
+package sam3d;
+
+// Represent a bounding box received from the orchestrator
+message FighterBBox {
+  int32 fighter_index = 1;
+  float x1            = 2;
+  float y1            = 3;
+  float x2            = 4;
+  float y2            = 5;
+  bytes mask_raw      = 6;  // flat uint8 row-major (0=bg, 255=fighter); empty = no mask
+  int32 mask_width    = 7;  // original video width in pixels
+  int32 mask_height   = 8;  // original video height in pixels
+}
+
+// Represent a 3D joint/keypoint (e.g. left shoulder)
+message Keypoint3D {
+  string label = 1;  // "left_shoulder", "right_elbow", etc.
+  float x      = 2;
+  float y      = 3;
+  float z      = 4;  // Depth/3D coordinate
+  float score  = 5;  // Confidence score
+}
+
+// Result for one fighter in a frame
+message Fighter3DPose {
+  int32 fighter_index                 = 1;
+  repeated Keypoint3D joints          = 2; // Shared space coordinates
+  repeated Keypoint3D normalized_joints = 3; // Normalized root-scale coordinates
+
+  // Normalization parameters (for reconstructing original 3D pose from normalized)
+  repeated float normalization_root = 4;  // [x, y, z] - root point used in normalization
+  float normalization_scale         = 5;  // scale factor used in normalization
+
+  // Camera parameters (for 2D projection)
+  repeated float pred_cam_t         = 6;  // [tx, ty, tz] - camera translation
+  float focal_length                = 7;  // camera focal length
+
+  // Focal-normalized 3D keypoints: pelvis-centered then scaled by (FOCAL_REF / focal_length)
+  // Makes poses comparable across cameras with different focal lengths (FOCAL_REF = 1500.0)
+  repeated Keypoint3D focal_normalized_joints = 8;
+
+  // Per-joint confidence in [0, 1] derived from 2D reprojection error.
+  // conf[i] = exp(-reprojection_error_px[i] / 30.0)
+  // Length matches joints. Falls back to all-1.0 when focal_length is unavailable.
+  repeated float keypoint_conf = 9;
+}
+
+// ---------------------------------------------------------
+// Streaming Input (from Orchestrator -> SAM3D)
+// ---------------------------------------------------------
+message FrameDataRequest {
+  int32 frame_index               = 1;  // -1 means initialization message
+  string video_url                = 2;  // Only populated when frame_index = -1
+  repeated FighterBBox fighters   = 3;  // Populated for frame_index >= 0
+  string job_id                   = 4;
+}
+
+// ---------------------------------------------------------
+// Streaming Output (from SAM3D -> Orchestrator)
+// ---------------------------------------------------------
+message FrameDataResponse {
+  int32 frame_index                 = 1;
+  repeated Fighter3DPose poses      = 2;
+  
+  // Frame dimensions info for coordinate transformation
+  int32 original_width              = 3;  // Original video width before resizing
+  int32 original_height             = 4;  // Original video height before resizing
+  int32 resized_width               = 5;  // Width of the resized video used for processing
+  int32 resized_height              = 6;  // Height of the resized video used for processing
+}
+
+service Sam3DService {
+  // Bidirectional streaming: The orchestrator streams frame bboxes, 
+  // and SAM3D streams back 3D poses frame-by-frame.
+  rpc ProcessFrames (stream FrameDataRequest) returns (stream FrameDataResponse);
+}

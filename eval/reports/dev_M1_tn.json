@@ -1,0 +1,240 @@
+{
+  "match": "dev_M1_tn",
+  "frames": [
+    1800,
+    3600
+  ],
+  "stages": {
+    "ingest": {
+      "time": "2026-12-10 08:11:29",
+      "frames": 1800,
+      "seconds": 0.0,
+      "out": "504631828817e348"
+    },
+    "calibrate": {
+      "time": "2026-12-09 20:38:29",
+      "source": "auto",
+      "rmse_px": 5.5854131880325975,
+      "low_confidence": false,
+      "seconds": 19.6,
+      "out": "c046cf6a2c0d3d39"
+    },
+    "players": {
+      "time": "2026-12-10 07:21:55",
+      "detections": 7301,
+      "assigned": 7154,
+      "players": [
+        "A1",
+        "A2",
+        "B1",
+        "B2"
+      ],
+      "seconds": 184.7,
+      "out": "ac609222453de94a"
+    },
+    "ball": {
+      "time": "2026-12-10 08:04:11",
+      "backends": [
+        "tracknet"
+      ],
+      "candidates": 1597,
+      "coverage": 0.777,
+      "roi": [
+        0,
+        0,
+        1920,
+        1027
+      ],
+      "seconds": 29.7,
+      "out": "0db89c9d9a047bac"
+    },
+    "events": {
+      "time": "2026-12-10 08:04:13",
+      "events": 252,
+      "by_type": {
+        "floor_bounce": 146,
+        "hit": 70,
+        "back_glass": 28,
+        "unknown": 8
+      },
+      "seconds": 1.7,
+      "out": "b755efb73c01cc74"
+    },
+    "ball3d": {
+      "time": "2026-12-10 08:05:30",
+      "frames_3d": 1392,
+      "median_std_z": 0.30226895808734633,
+      "seconds": 77.0,
+      "out": "6c868a5da1453876"
+    },
+    "pose3d": {
+      "time": "2026-12-10 07:24:08",
+      "backend": "lift",
+      "rows": 7154,
+      "seconds": 1.2,
+      "out": "8d40b22fd69377c1"
+    },
+    "rallies": {
+      "time": "2026-12-10 08:11:30",
+      "rallies": 5,
+      "shots": 36,
+      "shot_model": true,
+      "seconds": 0.2,
+      "out": "4a6f00e31fa8c906"
+    },
+    "analytics": {
+      "time": "2026-12-10 08:11:30",
+      "players": [
+        "A1",
+        "A2",
+        "B1",
+        "B2"
+      ],
+      "seconds": 0.1,
+      "out": "6fcce3f93ca82626"
+    },
+    "bundle": {
+      "time": "2026-12-10 08:11:33",
+      "seconds": 3.0,
+      "out": "918196f63cfecb91"
+    },
+    "render": {
+      "time": "2026-12-09 21:51:17",
+      "file": "overlay.mp4",
+      "seconds": 19.7,
+      "out": "b4e55de9ccae017f"
+    },
+    "masks": {
+      "time": "2026-12-10 07:33:10",
+      "outlines": 7152,
+      "seconds": 541.5,
+      "out": "1ff0b3cfbb880b53"
+    }
+  },
+  "ball": {
+    "all": {
+      "precision": 0.8812,
+      "recall": 0.7698,
+      "f1": 0.8217,
+      "tp": 1194,
+      "fp": 161,
+      "fn": 357
+    },
+    "far": {
+      "precision": 0.8901,
+      "recall": 0.7775,
+      "f1": 0.83,
+      "tp": 891,
+      "fp": 110,
+      "fn": 255
+    },
+    "near": {
+      "precision": 0.8559,
+      "recall": 0.7481,
+      "f1": 0.7984,
+      "tp": 303,
+      "fp": 51,
+      "fn": 102
+    },
+    "median_err_px": 1.49
+  },
+  "ball_det_only": {
+    "all": {
+      "precision": 0.9048,
+      "recall": 0.7602,
+      "f1": 0.8262,
+      "tp": 1179,
+      "fp": 124,
+      "fn": 372
+    },
+    "far": {
+      "precision": 0.9104,
+      "recall": 0.7714,
+      "f1": 0.8351,
+      "tp": 884,
+      "fp": 87,
+      "fn": 262
+    },
+    "near": {
+      "precision": 0.8886,
+      "recall": 0.7284,
+      "f1": 0.8005,
+      "tp": 295,
+      "fp": 37,
+      "fn": 110
+    },
+    "median_err_px": 1.49
+  },
+  "players": {
+    "note": "gold has no player ids -> detection metrics",
+    "precision": 0.9697,
+    "recall": 0.9635,
+    "f1": 0.9666,
+    "frames": 1800
+  },
+  "hits": {
+    "precision": 0.8205,
+    "recall": 0.8,
+    "f1": 0.8101,
+    "n_pred": 39,
+    "n_gt": 40
+  },
+  "shots": {
+    "matched": 33,
+    "hit_recall": 0.825,
+    "fine_acc": 0.5758,
+    "coarse_acc": 0.6364,
+    "family_acc": 0.7576,
+    "confusion_family": {
+      "overhead": {
+        "serve": 1,
+        "overhead": 4,
+        "backhand": 1,
+        "forehand": 1
+      },
+      "forehand": {
+        "forehand": 12,
+        "serve": 1,
+        "backhand": 1
+      },
+      "backhand": {
+        "backhand": 6,
+        "overhead": 1
+      },
+      "serve": {
+        "serve": 3,
+        "forehand": 1,
+        "backhand": 1
+      }
+    },
+    "confusion_coarse": {
+      "overhead": {
+        "serve": 1,
+        "overhead": 4,
+        "volley": 1,
+        "forehand": 1
+      },
+      "forehand": {
+        "forehand": 10,
+        "serve": 1,
+        "volley": 2,
+        "backhand": 1
+      },
+      "backhand": {
+        "backhand": 4,
+        "volley": 2,
+        "overhead": 1
+      },
+      "serve": {
+        "serve": 3,
+        "forehand": 1,
+        "backhand": 1
+      }
+    }
+  },
+  "ball3d": {
+    "frames_with_3d": 1392,
+    "median_std_z_m": 0.30226895808734633,
+    "below_floor_frac": 0.0
+  }
+}

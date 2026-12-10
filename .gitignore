@@ -1,0 +1,24 @@
+# secrets
+.env
+# environments / caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+# data, results and weights (weights: GitHub release / Docker image, see README)
+/data/
+/artifacts/
+/runs/
+/models/*
+!/models/README.md
+*.pt
+*.onnx
+*.engine
+*.u8
+# media
+*.mp4
+*.mov
+*.avi
+*.log

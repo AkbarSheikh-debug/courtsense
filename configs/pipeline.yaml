@@ -1,0 +1,66 @@
+# CourtSense pipeline settings. Every model has a fallback so the pipeline always runs end-to-end;
+# trained models are picked up automatically as soon as their file exists.
+device: cuda            # cuda | cpu
+ingest:
+  max_side: 0           # 0 = native resolution (recommended); otherwise downscale long side for speed
+calibration:
+  # auto: Roboflow court-corner model (+ line refinement) -> camera solve. A saved court.json
+  # (from the web calibration page or a previous run with the same rig) always wins.
+  auto_model: models/roboflow/court_corners
+  seg_model: models/court_seg.pt            # own YOLO11-seg court boxes (training/train_court_seg.py), used without auto_model
+  keypoint_model: models/court_kp.pt        # own YOLO11-pose court keypoint model (training/train_court_kp.py)
+  sample_frames: 15                         # frames sampled for auto calibration (median over them)
+  refine_lines: true
+  max_reproj_px: 6.0                        # above this, calibration is flagged low-confidence
+players:
+  detector: models/yolo11x-pose.pt               # ultralytics COCO pose model (downloaded on first use)
+  seg_model: models/yolo11x-seg.pt          # silhouettes for the overlay only (masks stage); optional
+  conf: 0.25
+  imgsz: 1920
+  crop_pose_below_px: 180                   # re-run pose on an upscaled crop for players shorter than this
+  enclosure_margin_m: 1.2                   # foot point may be this far outside the walls (doors, run-outs)
+  max_players: 4
+  appearance_weight: 0.35
+ball:
+  # backends tried in order; first one whose model exists is used. Candidates from all listed
+  # 'ensemble' backends are merged before tracking.
+  backends: [tracknet, yolo, roboflow]       # TrackNet: ball F1 0.82 vs YOLO 0.67 @4 px on dev_M1 (2026-12-10)
+  ensemble: false
+  yolo_model: models/ball_yolo.pt            # training/train_yolo_ball.py
+  tracknet_model: models/ball_tracknet.pt    # training/train_tracknet.py
+  roboflow_model: models/roboflow/wpt_objects
+  roboflow_class: ball
+  tile: 640
+  tile_overlap: 96
+  conf: 0.15
+  max_candidates: 8
+  use_motion_fallback: true                 # classical frame-difference candidates when nothing else is available
+tracking_ball:
+  max_gap: 12                               # frames bridged by physics interpolation
+  static_seconds: 0.5                       # candidates static for longer than this are dead balls
+  static_px: 3.0
+  gate_px: 120                              # max jump per frame at 1080p (scaled with resolution)
+pose3d:
+  backend: lift                             # lift (built-in billboard lift) | sam3d (gRPC service)
+  sam3d_addr: localhost:50052
+  baseline_fps: 10
+  dense_window_s: 0.6
+ball3d:
+  prune: true                               # choose real events among 2D kinks by optimal partitioning
+  event_penalty: 50                         # misfit units an event must save to be kept (BIC-like)
+  min_label_conf: 0.6                       # weaker 2D labels are re-decided from the 3D contact state
+  workers: 6                                # chunk fits run in parallel processes
+  spin_sigma: 3.0                           # m/s^2 prior on per-flight spin (Magnus) acceleration; null = off
+events:
+  model: models/events.pt                   # training/train_events.py; rules used when missing
+  hit_reach_m: 1.6
+  merge_hits_s: 0.4                         # hits closer than this are one contact (keep most confident)
+shots:
+  model: models/shots.pt                    # training/train_shots.py; rules used when missing
+  side_model: models/side.pt                # training/build_stroke_side.py + train_side.py (forehand/backhand)
+  overhead_model: models/overhead.pt        # same recipe (overhead vs ground stroke)
+  handedness: {}                            # e.g. {A1: left}
+render:
+  overlay: true
+  trail_frames: 20
+  minimap: true
